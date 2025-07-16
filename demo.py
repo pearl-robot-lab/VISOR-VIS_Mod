@@ -8,7 +8,7 @@ Created on Wed Aug  3 15:04:58 2022
 from vis_modified import *
 import os
 
-json_files_path = 'epick_visor/GroundTruth-SparseAnnotations/annotations/train'
+json_files_path = 'epick_visor/GroundTruth-SparseAnnotations/annotations/val'
 output_directory ='../EPIC_DATA/segmentations'
 output_resolution= (854,480)
 is_overlay=False
