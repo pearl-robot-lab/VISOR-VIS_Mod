@@ -7,23 +7,33 @@ Created on Wed Aug  3 15:04:58 2022
 """
 from vis_modified import *
 import os
+from argparse import ArgumentParser
 
-json_files_path = 'epick_visor/GroundTruth-SparseAnnotations/annotations/val'
-output_directory ='../EPIC_DATA/segmentations'
-output_resolution= (854,480)
-is_overlay=False
-rgb_frames = 'epick_visor/GroundTruth-SparseAnnotations/rgb_frames/P02'
-generate_video=False
-sides = ["left", "right"]
-types = ["object", "hand"]
+if __name__ == '__main__':
+    # Arguments parsing
+    parser = ArgumentParser()
+    parser.add_argument('--data-dir', 
+                        help='Base directory for EPIC_DATA', 
+                        default=os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../dataset/EPIC_DATA')))
+    
+    args = parser.parse_args()
+    
+    json_files_path = 'epick_visor/GroundTruth-SparseAnnotations/annotations/train'
+    output_directory = os.path.join(args.data_dir, 'segmentations')
+    output_resolution= (854,480)
+    is_overlay=False
+    rgb_frames = 'epick_visor/GroundTruth-SparseAnnotations/rgb_frames/P02'
+    generate_video=False
+    sides = ["left", "right"]
+    types = ["object", "hand"]
 
-if not os.path.exists(output_directory):
-    os.makedirs(output_directory)
+    if not os.path.exists(output_directory):
+        os.makedirs(output_directory)
 
-for side in sides:
-    for type in types:
-        folder_of_jsons_to_masks(json_files_path, output_directory, side, type, is_overlay=is_overlay,rgb_frames=rgb_frames,output_resolution=output_resolution,generate_video=generate_video)
+    for side in sides:
+        for type in types:
+            folder_of_jsons_to_masks(json_files_path, output_directory, side, type, is_overlay=is_overlay,rgb_frames=rgb_frames,output_resolution=output_resolution,generate_video=generate_video)
 
-folder_of_jsons_to_masks(json_files_path, output_directory, "both", "hand", is_overlay=is_overlay,rgb_frames=rgb_frames,output_resolution=output_resolution,generate_video=generate_video)
+    folder_of_jsons_to_masks(json_files_path, output_directory, "both", "hand", is_overlay=is_overlay,rgb_frames=rgb_frames,output_resolution=output_resolution,generate_video=generate_video)
 
 
